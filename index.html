@@ -1,873 +1,1045 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yazılım Portföyü</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mert Demirci | Yazılım Portföyü</title>
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f8fefb 100%);
-            color: #1f2937;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
+  <!-- İkonlar ve Yazı Tipleri -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 5%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(34, 197, 94, 0.1);
-            box-shadow: 0 4px 6px rgba(34, 197, 94, 0.05);
-            animation: slideDown 0.6s ease-out;
-        }
+  <style>
+    /* =========================================
+       1. DEĞİŞKENLER VE TEMEL SIFIRLAMA
+       ========================================= */
+    :root {
+      --primary: #3f6b4f;
+      --dark: #1f3a2e;
+      --bg-light: #f1f5ee;
+      --accent-sand: #e3c9a0;
+      --accent-lime: #d4e3a3;
+      --font-display: 'Bricolage Grotesque', 'Arial Black', Impact, sans-serif;
+      --font-body: 'Hanken Grotesk', 'Segoe UI', Tahoma, sans-serif;
+    }
 
-        @keyframes slideDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: 1px;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .lang-toggle {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-        }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-light);
+      color: var(--dark);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
 
-        .lang-btn {
-            padding: 0.6rem 1.2rem;
-            border: 1.5px solid rgba(34, 197, 94, 0.2);
-            background: rgba(34, 197, 94, 0.05);
-            color: #059669;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 0.9rem;
-            font-weight: 500;
-        }
+    a:focus-visible,
+    button:focus-visible,
+    .project-row:focus-visible {
+      outline: 3px solid var(--accent-sand);
+      outline-offset: 3px;
+    }
 
-        .lang-btn.active {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            border-color: transparent;
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-        }
+    /* =========================================
+       2. ÜST MENÜ (NAVBAR)
+       ========================================= */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--primary);
+      color: var(--bg-light);
+    }
 
-        .lang-btn:hover {
-            border-color: rgba(34, 197, 94, 0.4);
-            transform: translateY(-2px);
-            background: rgba(34, 197, 94, 0.1);
-        }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
 
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 70vh;
-            padding: 2rem 5%;
-            text-align: center;
-            animation: fadeInUp 1s ease-out 0.2s both;
-            position: relative;
-        }
+    .lang-toggle {
+      display: flex;
+      border: 2px solid var(--bg-light);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .lang-btn {
+      padding: 0.4rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--bg-light);
+      border-radius: 999px;
+      cursor: pointer;
+      font: 600 0.9rem var(--font-body);
+      transition: background 0.2s, color 0.2s;
+    }
 
-        .hero-content h1 {
-            font-size: 4rem;
-            line-height: 1.2;
-            margin-bottom: 1rem;
-            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 800;
-            letter-spacing: -1px;
-        }
+    .lang-btn.active {
+      background-color: var(--accent-lime);
+      color: var(--dark);
+    }
 
-        .hero-content p {
-            font-size: 1.2rem;
-            color: #4b5563;
-            margin-bottom: 2rem;
-            letter-spacing: 0.5px;
-            font-weight: 500;
-        }
+    .lang-btn:not(.active):hover {
+      background-color: rgba(235, 231, 255, 0.2);
+    }
 
-        .cv-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.8rem;
-            padding: 1rem 2.5rem;
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: #ffffff;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.25);
-            margin-bottom: 2rem;
-        }
+    /* =========================================
+       3. GİRİŞ ALANI (HERO)
+       ========================================= */
+    .hero {
+      position: relative;
+      background: linear-gradient(160deg, #3b664b 0%, #52805f 60%, #7ea485 100%);
+      color: var(--bg-light);
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 4rem 5% 6rem;
+      overflow: hidden;
+    }
 
-        .cv-btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 25px rgba(16, 185, 129, 0.4);
-            color: #ffffff;
-        }
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
 
-        .cv-btn i {
-            font-size: 1.2rem;
-        }
+    .hero::before {
+      width: min(46vw, 560px);
+      aspect-ratio: 1;
+      right: -8%;
+      top: -12%;
+      background: radial-gradient(circle, var(--accent-sand) 0%, rgba(227, 201, 160, 0) 70%);
+      opacity: 0.55;
+      filter: blur(8px);
+    }
 
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            animation: bounce 2s infinite;
-            color: #10b981;
-            font-size: 1.5rem;
-        }
+    .hero::after {
+      width: min(30vw, 360px);
+      aspect-ratio: 1;
+      right: 14%;
+      bottom: -18%;
+      border: 2px solid rgba(212, 227, 163, 0.5);
+    }
 
-        @keyframes bounce {
-            0%, 100% { transform: translateX(-50%) translateY(0); }
-            50% { transform: translateX(-50%) translateY(10px); }
-        }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+    }
 
-        .projects-section {
-            padding: 5rem 5%;
-            background: linear-gradient(135deg, #f0fdf4 0%, #f0fdf4 100%);
-        }
+    .hero-content h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(3.2rem, 11vw, 9.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      margin-bottom: 1.6rem;
+    }
 
-        .section-title {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            animation: fadeInUp 1s ease-out;
-        }
+    .hero-content h1 .word {
+      display: inline-block;
+      white-space: nowrap;
+    }
 
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
+    .hero-content h1 .char {
+      display: inline-block;
+      transform: translateY(105%) rotate(6deg);
+      opacity: 0;
+      animation: rise 0.8s cubic-bezier(0.2, 0.9, 0.2, 1) forwards;
+    }
 
-        .project-card {
-            background: #fff;
-            border: 1.5px solid rgba(16, 185, 129, 0.15);
-            border-radius: 16px;
-            overflow: hidden;
-            cursor: pointer;
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
-            animation: fadeInUp 0.8s ease-out both;
-            position: relative;
-            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.08);
-        }
+    @keyframes rise {
+      to {
+        transform: none;
+        opacity: 1;
+      }
+    }
 
-        .project-card:hover {
-            transform: translateY(-12px);
-            border-color: rgba(16, 185, 129, 0.4);
-            box-shadow: 0 16px 32px rgba(16, 185, 129, 0.15);
-        }
+    .hero-content p {
+      font-size: clamp(1.05rem, 2vw, 1.4rem);
+      font-weight: 500;
+      max-width: 34ch;
+      margin-bottom: 2.2rem;
+      color: #e6f0e4;
+    }
 
-        .project-image {
-            width: 100%;
-            height: 300px;
-            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3rem;
-            position: relative;
-            overflow: hidden;
-            object-fit: cover; 
-            padding: 10px;
-        }
+    .cv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1rem 2rem;
+      background-color: var(--accent-lime);
+      color: var(--dark);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 28px rgba(31, 58, 46, 0.28);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
 
-        .project-image::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-            animation: shimmer 2s infinite;
-        }
+    .cv-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(31, 58, 46, 0.34);
+    }
 
-        @keyframes shimmer {
-            0% { left: -100%; }
-            100% { left: 100%; }
-        }
+    .scroll-indicator {
+      position: absolute;
+      bottom: 5.5rem;
+      left: 5%;
+      color: var(--accent-lime);
+      font-size: 1.4rem;
+      animation: bounce 2s infinite;
+      z-index: 2;
+    }
 
-        .project-info {
-            padding: 1.5rem;
-        }
+    @keyframes bounce {
+      50% {
+        transform: translateY(10px);
+      }
+    }
 
-        .project-info h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.5rem;
-            color: #1f2937;
-            font-weight: 700;
-        }
+    /* =========================================
+       4. PROJELER BÖLÜMÜ
+       ========================================= */
+    .projects-section {
+      padding: 5rem 5%;
+    }
 
-        .project-info p {
-            font-size: 0.95rem;
-            color: #6b7280;
-            margin-bottom: 1rem;
-            line-height: 1.5;
-        }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin-bottom: 3rem;
+      color: var(--primary);
+    }
 
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
+    .projects-grid {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(31, 58, 46, 0.2);
+      margin-bottom: 3.5rem;
+    }
 
-        .tech-tag {
-            background: rgba(16, 185, 129, 0.1);
-            color: #10b981;
-            padding: 0.4rem 0.8rem;
-            border-radius: 20px;
-            font-size: 0.8rem;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
+    .project-row {
+      display: grid;
+      grid-template-columns: 200px 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      padding: 1.4rem 1rem;
+      border-bottom: 1px solid rgba(31, 58, 46, 0.2);
+      cursor: pointer;
+      position: relative;
+      transition: background 0.25s, color 0.25s, padding 0.25s;
+    }
 
-        .tech-tag:hover {
-            background: rgba(16, 185, 129, 0.2);
-            border-color: rgba(16, 185, 129, 0.5);
-        }
+    .project-row:hover {
+      background-color: var(--primary);
+      color: var(--bg-light);
+      padding-left: 2rem;
+    }
 
-        .more-projects {
-            text-align: center;
-            margin-top: 4rem;
-            animation: fadeInUp 1s ease-out 0.6s both;
-        }
+    .project-image {
+      width: 200px;
+      height: 130px;
+      object-fit: contain;
+      background-color: #fff;
+      border: 1px solid rgba(31, 58, 46, 0.15);
+      border-radius: 14px;
+      padding: 6px;
+      transition: transform 0.3s;
+      transform: rotate(-2deg);
+    }
 
-        .github-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.8rem;
-            padding: 1rem 2.5rem;
-            background: #1f2937;
-            color: #ffffff;
-            border-radius: 30px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 20px rgba(31, 41, 55, 0.15);
-        }
+    .project-row:hover .project-image {
+      transform: rotate(3deg) scale(1.06);
+    }
 
-        .github-btn:hover {
-            transform: translateY(-5px);
-            background: #10b981;
-            box-shadow: 0 15px 25px rgba(16, 185, 129, 0.3);
-        }
-        
-        .github-btn i {
-            font-size: 1.4rem;
-        }
+    .project-image.emoji {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
 
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            animation: fadeIn 0.3s ease-out;
-            backdrop-filter: blur(4px);
-        }
+    .project-info h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
 
-        .modal.active {
-            display: flex;
-        }
+    .project-info p {
+      font-size: 1rem;
+      max-width: 60ch;
+      margin-bottom: 0.9rem;
+      opacity: 0.85;
+    }
 
-        .modal-content {
-            background: #fff;
-            border: 1.5px solid rgba(16, 185, 129, 0.2);
-            border-radius: 20px;
-            max-width: 700px;
-            width: 90%;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 2rem;
-            position: relative;
-            animation: slideUp 0.4s cubic-bezier(0.23, 1, 0.320, 1);
-            box-shadow: 0 25px 50px rgba(16, 185, 129, 0.15);
-        }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .tech-tag {
+      padding: 0.3rem 0.8rem;
+      border: 2px solid currentColor;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
 
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1.5rem;
-            border-bottom: 1.5px solid rgba(16, 185, 129, 0.1);
-            padding-bottom: 1rem;
-        }
+    .project-row:hover .tech-tag {
+      background-color: var(--accent-lime);
+      color: var(--dark);
+      border-color: var(--accent-lime);
+    }
 
-        .modal-header h2 {
-            font-size: 2rem;
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
+    .arrow-badge {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background-color: var(--accent-sand);
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      transition: transform 0.3s;
+    }
 
-        .close-btn {
-            background: rgba(16, 185, 129, 0.1);
-            border: none;
-            color: #059669;
-            font-size: 1.8rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-        }
+    .project-row:hover .arrow-badge {
+      transform: rotate(-45deg);
+    }
 
-        .close-btn:hover {
-            color: #fff;
-            background: #10b981;
-            transform: rotate(90deg);
-        }
+    .more-projects {
+      text-align: center;
+    }
 
-        .modal-body {
-            display: grid;
-            gap: 1.5rem;
-        }
+    .github-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      padding: 1.1rem 2.2rem;
+      background-color: var(--dark);
+      color: var(--bg-light);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 10px 26px rgba(31, 58, 46, 0.22);
+      transition: transform 0.25s, background 0.25s;
+    }
 
-        .modal-image {
-            width: 100%;
-            height: 300px;
-            background: #ffffff;
-            border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 4rem;
-        }
+    .github-btn:hover {
+      transform: translateY(-3px);
+      background-color: var(--primary);
+    }
 
-        .modal-img-inner {
-            width: 100%;
-            height: 100%;
-            object-fit: contain; 
-            border-radius: 15px;
-            padding: 10px; 
-        }
+    .github-btn i {
+      font-size: 1.4rem;
+    }
 
-        .modal-section {
-            display: grid;
-            gap: 0.5rem;
-        }
+    /* =========================================
+       5. PROJE DETAY MODALI
+       ========================================= */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(31, 58, 46, 0.6);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
 
-        .modal-section h3 {
-            color: #10b981;
-            font-size: 1rem;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-bottom: 0.8rem;
-            font-weight: 700;
-        }
+    .modal.active {
+      display: flex;
+    }
 
-        .modal-section p {
-            color: #4b5563;
-            line-height: 1.7;
-            font-size: 0.95rem;
-        }
+    .modal-content {
+      background-color: var(--bg-light);
+      border-radius: 24px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 2rem;
+      box-shadow: 0 30px 70px rgba(31, 58, 46, 0.35);
+      animation: pop 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+    }
 
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-        }
+    @keyframes pop {
+      from {
+        transform: scale(0.92) rotate(-1deg);
+        opacity: 0;
+      }
+    }
 
-        .tech-stack span {
-            background: rgba(16, 185, 129, 0.1);
-            color: #10b981;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            transition: all 0.3s ease;
-            font-weight: 500;
-        }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
 
-        .modal-links {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1rem;
-            justify-content: center;
-        }
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--primary);
+    }
 
-        .modal-btn {
-            padding: 0.9rem 1.8rem;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            text-align: center;
-            font-size: 0.95rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-        }
+    .close-btn {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--accent-lime);
+      color: var(--dark);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.25s, background 0.25s;
+    }
 
-        .modal-btn-primary {
-            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: #fff;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
-        }
+    .close-btn:hover {
+      transform: rotate(90deg);
+      background-color: var(--accent-sand);
+    }
 
-        .modal-btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 24px rgba(16, 185, 129, 0.35);
-        }
+    .modal-body {
+      display: grid;
+      gap: 1.6rem;
+    }
 
-        footer {
-            text-align: center;
-            padding: 3rem 5%;
-            border-top: 1.5px solid rgba(16, 185, 129, 0.1);
-            color: #6b7280;
-            margin-top: 3rem;
-            background: rgba(16, 185, 129, 0.02);
-        }
+    .modal-image {
+      width: 100%;
+      height: 300px;
+      background-color: #fff;
+      border: 1px solid rgba(31, 58, 46, 0.15);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
 
-        footer p {
-            font-size: 0.9rem;
-            margin: 0.5rem 0;
-        }
+    .modal-img-inner {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 10px;
+      border-radius: 16px;
+    }
 
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-        }
+    .modal-section {
+      display: grid;
+      gap: 0.5rem;
+    }
 
-        .social-links a {
-            color: #10b981;
-            font-size: 1.3rem;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            background: rgba(16, 185, 129, 0.1);
-        }
+    .modal-section h3 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--accent-sand);
+      background-color: var(--dark);
+      display: inline-block;
+      width: fit-content;
+      padding: 0.15rem 0.8rem;
+      border-radius: 999px;
+    }
 
-        .social-links a:hover {
-            color: #fff;
-            background: #10b981;
-            transform: translateY(-3px);
-        }
+    .modal-section p {
+      line-height: 1.7;
+      max-width: 62ch;
+    }
 
-        @media (max-width: 768px) {
-            nav { padding: 1rem 4%; }
-            .hero-content h1 { font-size: 2.5rem; }
-            .hero-content p { font-size: 1.1rem; margin-bottom: 1.5rem; }
-            .cv-btn { padding: 0.8rem 2rem; font-size: 1rem; }
-            .section-title { font-size: 2rem; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .project-image { object-fit: contain !important; }
-            .modal-content { padding: 1.5rem; }
-            .modal-header h2 { font-size: 1.5rem; }
-            .github-btn {
-                width: 100%;
-                font-size: 1rem;
-                padding: 0.8rem 1.5rem;
-            }
-        }
-    </style>
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .tech-stack span {
+      background-color: var(--primary);
+      color: var(--bg-light);
+      padding: 0.45rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .modal-links {
+      display: flex;
+      gap: 1rem;
+      margin-top: 0.4rem;
+    }
+
+    .modal-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.95rem 1.6rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      background-color: var(--dark);
+      color: var(--bg-light);
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      background-color: var(--primary);
+    }
+
+    /* =========================================
+       6. ALT BİLGİ (FOOTER)
+       ========================================= */
+    footer {
+      background-color: var(--dark);
+      color: var(--bg-light);
+      text-align: center;
+      padding: 3.5rem 5%;
+    }
+
+    footer p {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-links a {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-light);
+      color: var(--dark);
+      font-size: 1.25rem;
+      text-decoration: none;
+      transition: transform 0.25s, background 0.25s;
+    }
+
+    .social-links a:hover {
+      background-color: var(--accent-sand);
+      transform: translateY(-5px) rotate(-8deg);
+    }
+
+    /* =========================================
+       7. MOBİL UYUMLULUK VE ERİŞİLEBİLİRLİK
+       ========================================= */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.9rem 4%;
+      }
+
+      .hero {
+        min-height: 74vh;
+        padding-bottom: 6rem;
+      }
+
+      .scroll-indicator {
+        bottom: 4.5rem;
+      }
+
+      .project-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        padding: 1.4rem 0.5rem;
+      }
+
+      .project-row:hover {
+        padding-left: 0.5rem;
+      }
+
+      .project-image {
+        width: 100%;
+        height: 210px;
+      }
+
+      .arrow-badge {
+        display: none;
+      }
+
+      .github-btn {
+        width: 100%;
+        justify-content: center;
+        font-size: 1rem;
+      }
+
+      .modal-content {
+        padding: 1.4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      .hero-content h1 .char {
+        transform: none;
+        opacity: 1;
+      }
+    }
+  </style>
 </head>
 <body>
-    <nav>
-        <div class="logo">✦ Portfolio</div>
-        <div class="lang-toggle">
-            <button class="lang-btn active" data-lang="tr">Türkçe</button>
-            <button class="lang-btn" data-lang="en">English</button>
-        </div>
-    </nav>
 
-    <section class="hero">
-        <div class="hero-content">
-            <h1 id="heroName">Adınız</h1>
-            <p id="heroSubtitle">Yazılım Geliştirici | Problemleri Kodla Çözen</p>
-            
-            <a href="/Mertdemircicv.pdf" download="Mert_Demirci_CV.pdf" class="cv-btn">
-                <i class="fas fa-download"></i>
-                <span id="cvBtnText">CV İndir</span>
-            </a>
-
-            <div class="scroll-indicator">
-                <i class="fas fa-chevron-down"></i>
-            </div>
-        </div>
-    </section>
-
-    <section class="projects-section">
-        <h2 class="section-title" id="projectsTitle">Projelerim</h2>
-        <div class="projects-grid" id="projectsGrid">
-        </div>
-
-        <div class="more-projects">
-            <a href="https://github.com/mertdemirci04" target="_blank" class="github-btn">
-                <i class="fab fa-github"></i>
-                <span id="moreGithubText">Daha fazlası için GitHub'ı ziyaret edin</span>
-            </a>
-        </div>
-    </section>
-
-    <footer>
-        <p id="footerText">© 2026 Tüm Hakları Saklıdır</p>
-        <div class="social-links">
-            <a href="https://github.com/mertdemirci04" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/mertdemirci04/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="mailto:mertdemirci@gmail.com" title="Gmail"><i class="fas fa-envelope"></i></a>
-        </div>
-    </footer>
-
-    <div class="modal" id="projectModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 id="modalTitle"></h2>
-                <button class="close-btn" onclick="closeModal()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div class="modal-image" id="modalImage"></div>
-                
-                <div class="modal-section">
-                    <h3 id="descLabel">Açıklama</h3>
-                    <p id="modalDescription"></p>
-                </div>
-
-                <div class="modal-section">
-                    <h3 id="techLabel">Kullanılan Teknolojiler</h3>
-                    <div class="tech-stack" id="modalTech"></div>
-                </div>
-
-                <div class="modal-section">
-                    <h3 id="featuresLabel">Özellikler</h3>
-                    <p id="modalFeatures"></p>
-                </div>
-
-                <div class="modal-section">
-                    <h3 id="linksLabel">Bağlantılar</h3>
-                    <div class="modal-links">
-                        <a class="modal-btn modal-btn-primary" id="githubLink" target="_blank" style="flex: 1;">
-                            <i class="fab fa-github"></i>
-                            <span id="githubText">GitHub
-                            
-                            </span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+  <!-- Üst Menü -->
+  <nav class="navbar">
+    <div class="logo">✦ Portfolio</div>
+    <div class="lang-toggle" role="group" aria-label="Dil Seçimi">
+      <button type="button" class="lang-btn active" data-lang="tr">Türkçe</button>
+      <button type="button" class="lang-btn" data-lang="en">English</button>
     </div>
+  </nav>
 
-    <script>
-        const translations = {
-            tr: {
-                heroSubtitle: 'Yazılım Geliştirici | Problemleri Kodla Çözen',
-                cvBtnText: 'CV İndir',
-                projectsTitle: 'Projelerim',
-                footerText: '© 2026 Tüm Hakları Saklıdır',
-                descLabel: 'Açıklama',
-                techLabel: 'Kullanılan Teknolojiler',
-                featuresLabel: 'Özellikler',
-                linksLabel: 'Bağlantılar',
-                githubText: 'GitHub',
-                moreGithubText: "Daha fazlası için GitHub'ı ziyaret edin"
-            },
-            en: {
-                heroSubtitle: 'Software Developer | Solving Problems with Code',
-                cvBtnText: 'Download CV',
-                projectsTitle: 'My Projects',
-                footerText: '© 2026 All Rights Reserved',
-                descLabel: 'Description',
-                techLabel: 'Technologies Used',
-                featuresLabel: 'Features',
-                linksLabel: 'Links',
-                githubText: 'GitHub Repository',
-                moreGithubText: 'Visit GitHub for more projects'
-            }
-        };
+  <!-- Giriş Bölümü -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1 id="heroName">Mert Demirci</h1>
+      <p id="heroSubtitle">Yazılım Geliştirici | Problemleri Kodla Çözen</p>
 
-        const projectsData = [
-            {
-                id: 1,
-                name: 'Faturam Nasıl?',
-                nameEn: 'How is My Bill?',
-                image:'/faturamnasil.jpg',
-                description: 'Faturam neden bu ay yüksek geldi sorununu çözen Faturam Nasıl uygulaması!. N8N ile AI entegrasyonuyla hızlı bir şekilde faturalarınız neden yüksek geldiğini açıklar. Aynı zamanda fatura takibi yapmanızı sağlar.',
-                descriptionEn: 'The "How is My Bill?" app solves the problem of "Why is my bill so high this month?". With AI connectivity via N8N, it quickly identifies why your bills are excessively high. It also allows for bill tracking.',
-                technologies: ['Kotlin', 'Jetpack Compose', 'N8N', 'Gemini'],
-                features: 'Fatura Takibi, Fatura Analizi, Yapay Zeka',
-                featuresEn: 'Invoice Tracking, Invoice Analysis, Artificial Intelligence',
-                github: 'https://github.com/mertdemirci04/FaturamNasil',
-            },
-            {
-                id: 2,
-                name: 'ScentMatch AI',
-                nameEn: 'ScentMatch AI',
-                image: '/scentmatch.jpg',
-                description: 'Güçlü parfüm veritabanıyla en doğru parfümünüzü bulmanızı sağlar. Ayrıca dilediğiniz parfümü karşılaştırıp size özel parfüm profilini oluşturur.',
-                descriptionEn: 'With its powerful perfume database, it helps you find the perfect fragrance for you. It also compares everyday perfumes and creates a personalized perfume profile for you.',
-                technologies: ['Flutter'],
-                features: 'Güçlü veri tabanı, Yapay zeka destekli öneri, Parfüm karşılaştırma, Kişiye özel profil',
-                featuresEn: 'Powerful database, AI-powered recommendations, Perfume comparison, Personalized profile.',
-                github: 'https://github.com/mertdemirci04/ScentMatch-App',
-            },
-            {
-                id: 3,
-                name: 'Whatsapp AI Sohbet Botu',
-                nameEn: 'Whatsapp AI Chat Bot',
-                image: '/bot.jpg',
-                description: 'Yapay zeka teknolojisini kullanan ve doğal dil işleme ile etkileşim kurabilen sohbet botu.',
-                descriptionEn: 'Chatbot using artificial intelligence and natural language processing for interaction.',
-                technologies: ['Coolify','API','N8N'],
-                features: 'Doğal dil anlama, Öğrenme algoritması, Çok dilli destek, API entegrasyonu',
-                featuresEn: 'Natural language understanding, Learning algorithm, Multi-language support, API integration',
-                github: 'https://github.com/mertdemirci04',
-            },
-            {
-                id: 4,
-                name: 'Candle Timer',
-                nameEn: 'Candle Timer',
-                image: '/candletimer.jpg',
-                description: 'Gerçekçi mum görseli ile odaklanmayı arttır. Mum sönene kadar odaklanmaya devam edin!',
-                descriptionEn: 'Enhance focus with the realistic candle visual. Keep focusing until the candle goes out!',
-                technologies: ['Kotlin','Jetpack Compose','Room'],
-                features: 'Gerçekçi kodlanmış mum görseli, Mum yakma süreleri',
-                featuresEn: 'Realistic coded candle image, candle burning times.',
-                github: 'https://github.com/mertdemirci04/CandleTimer',
-            },
-            {
-                id: 5,
-                name: 'FlipToFocus',
-                nameEn: 'FlipToFocus',
-                image: '/fliptofocus.jpg',
-                description: 'Gelen bildirim ile odağın bozulmasına son! Sayaç başlaması için telefonu ters çevir!',
-                descriptionEn: 'No more being distracted by incoming notifications! Turn your phone upside down to start the timer!',
-                technologies: ['Kotlin','Jetpack Compose','Room'],
-                features: 'Telefon Z eksen algılama, Odaklanma süreleri, Odaklanma arttıcı sesler',
-                featuresEn: 'Phone Z-axis detection, Focusing times, Focus-enhancing sounds.',
-                github: 'https://github.com/mertdemirci04/FlipToFocus',
-            },
-            {
-                id: 6,
-                name: 'MD Parfüm',
-                nameEn: 'MD Fragrances',
-                image: '/mdparfum.png',
-                description: 'Full Stack geliştirilen bir parfüm e-ticaret sitesi',
-                descriptionEn: 'Full Stack is a perfume e-commerce website that has been developed.',
-                technologies: ['React','Spring Boot','MySQL'],
-                features: 'Kullanıcı dostu tasarım',
-                featuresEn: 'User Friendly Design',
-                github: 'https://github.com/mertdemirci04/mdparfums',
-            },
-            {
-                id: 7,
-                name: 'Müşteri Kayıt Otomasyonu',
-                nameEn: 'Customer Registration Automation',
-                image: '/register.jpg',
-                description: 'N8N ile entegre edilmiş yapay zeka destekli müşteri kayıt platformu',
-                descriptionEn: 'AI-powered customer registration platform integrated with N8N.',
-                technologies: ['N8N','Gemini','Tailwind CSS'],
-                features: 'Otomatik Google Sheets kayıt oluşturma, Link üzerinden kitap analizi',
-                featuresEn: 'Automatic Google Sheets record creation, book analysis via link.',
-                github: 'https://github.com/mertdemirci04/Customer-Registration-Automations',
-            },
-            {
-                id: 8,
-                name: 'FindSoftJob',
-                nameEn: 'FindSoftJob',
-                image: '/findsoftjob.jpg',
-                description: 'N8N ile entegre edilip Kotlin ile oluşturulan yapay zeka ve konum destekli yazılım satış fikri uygulaması',
-                descriptionEn: 'N8N integrated solutions: Implementing the idea of ​​selling AI and spatially-aided software with Kotlin.',
-                technologies: ['Kotlin','N8N','Gemini','Google SDK'],
-                features: 'Kişiselleştirilebilir konum uzaklık ayarı, birden fazla satış fikri, gelişmiş gemini yapay zeka',
-                featuresEn: 'Customizable location distance setting, multiple sales ideas, advanced Gemini AI.',
-                github: 'https://github.com/mertdemirci04/FindSoftJob',
-            },
-            
-        ];
+      <a href="/Mertdemircicv.pdf" download="Mert_Demirci_CV.pdf" class="cv-btn">
+        <i class="fas fa-download" aria-hidden="true"></i>
+        <span id="cvBtnText">CV İndir</span>
+      </a>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </header>
 
-        let currentLanguage = 'tr';
+  <!-- Projeler Bölümü -->
+  <main class="projects-section">
+    <h2 class="section-title" id="projectsTitle">Projelerim</h2>
+    <div class="projects-grid" id="projectsGrid"></div>
 
-        function initProjects() {
-            const grid = document.getElementById('projectsGrid');
-            grid.innerHTML = '';
-            
-            projectsData.forEach(project => {
-                const projectName = currentLanguage === 'tr' ? project.name : project.nameEn;
-                const card = document.createElement('div');
-                card.className = 'project-card';
-                
-                const imageContent = project.image 
-                    ? `<img src="${project.image}" alt="${projectName}" class="project-image">`
-                    : `<div class="project-image">${project.icon || '🚀'}</div>`;
+    <div class="more-projects">
+      <a href="https://github.com/mertdemirci04" target="_blank" rel="noopener noreferrer" class="github-btn">
+        <i class="fab fa-github" aria-hidden="true"></i>
+        <span id="moreGithubText">Daha fazlası için GitHub'ı ziyaret edin</span>
+      </a>
+    </div>
+  </main>
 
-                card.innerHTML = `
-                    ${imageContent}
-                    <div class="project-info">
-                        <h3>${projectName}</h3>
-                        <p>${currentLanguage === 'tr' 
-                            ? project.description.substring(0, 80) + '...' 
-                            : project.descriptionEn.substring(0, 80) + '...'}</p>
-                        <div class="tech-tags">
-                            ${project.technologies.slice(0, 3).map(tech => 
-                                `<span class="tech-tag">${tech}</span>`
-                            ).join('')}
-                        </div>
-                    </div>
-                `;
-                
-                card.addEventListener('click', () => openModal(project));
-                grid.appendChild(card);
-            });
+  <!-- Alt Bilgi -->
+  <footer>
+    <p id="footerText">© 2026 Tüm Hakları Saklıdır</p>
+    <div class="social-links">
+      <a href="https://github.com/mertdemirci04" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/mertdemirci04/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+        <i class="fab fa-linkedin"></i>
+      </a>
+      <a href="mailto:mertdemirci@gmail.com" title="Gmail" aria-label="E-posta Gönder">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Proje Detay Modalı -->
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle"></h2>
+        <button type="button" class="close-btn" id="closeModalBtn" aria-label="Kapat">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-image" id="modalImage"></div>
+
+        <div class="modal-section">
+          <h3 id="descLabel">Açıklama</h3>
+          <p id="modalDescription"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3 id="techLabel">Kullanılan Teknolojiler</h3>
+          <div class="tech-stack" id="modalTech"></div>
+        </div>
+
+        <div class="modal-section">
+          <h3 id="featuresLabel">Özellikler</h3>
+          <p id="modalFeatures"></p>
+        </div>
+
+        <div class="modal-section">
+          <h3 id="linksLabel">Bağlantılar</h3>
+          <div class="modal-links">
+            <a class="modal-btn" id="githubLink" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-github" aria-hidden="true"></i>
+              <span id="githubText">GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================
+       1. VERİ VE ÇEVİRİLER
+       ========================================= */
+    const TRANSLATIONS = {
+      tr: {
+        heroSubtitle: 'Yazılım Geliştirici | Problemleri Kodla Çözen',
+        cvBtnText: 'CV İndir',
+        projectsTitle: 'Projelerim',
+        footerText: '© 2026 Tüm Hakları Saklıdır',
+        descLabel: 'Açıklama',
+        techLabel: 'Kullanılan Teknolojiler',
+        featuresLabel: 'Özellikler',
+        linksLabel: 'Bağlantılar',
+        githubText: 'GitHub',
+        moreGithubText: "Daha fazlası için GitHub'ı ziyaret edin"
+      },
+      en: {
+        heroSubtitle: 'Software Developer | Solving Problems with Code',
+        cvBtnText: 'Download CV',
+        projectsTitle: 'My Projects',
+        footerText: '© 2026 All Rights Reserved',
+        descLabel: 'Description',
+        techLabel: 'Technologies Used',
+        featuresLabel: 'Features',
+        linksLabel: 'Links',
+        githubText: 'GitHub Repository',
+        moreGithubText: 'Visit GitHub for more projects'
+      }
+    };
+
+    const PROJECTS_DATA = [
+      {
+        id: 1,
+        image: '/faturamnasil.jpg',
+        technologies: ['Kotlin', 'Jetpack Compose', 'N8N', 'Gemini'],
+        github: 'https://github.com/mertdemirci04/FaturamNasil',
+        tr: {
+          name: 'Faturam Nasıl?',
+          description: 'Faturam neden bu ay yüksek geldi sorununu çözen Faturam Nasıl uygulaması!. N8N ile AI entegrasyonuyla hızlı bir şekilde faturalarınız neden yüksek geldiğini açıklar. Aynı zamanda fatura takibi yapmanızı sağlar.',
+          features: 'Fatura Takibi, Fatura Analizi, Yapay Zeka'
+        },
+        en: {
+          name: 'How is My Bill?',
+          description: 'The "How is My Bill?" app solves the problem of "Why is my bill so high this month?". With AI connectivity via N8N, it quickly identifies why your bills are excessively high. It also allows for bill tracking.',
+          features: 'Invoice Tracking, Invoice Analysis, Artificial Intelligence'
         }
-
-        function openModal(project) {
-            const modal = document.getElementById('projectModal');
-            const projectName = currentLanguage === 'tr' ? project.name : project.nameEn;
-            const description = currentLanguage === 'tr' ? project.description : project.descriptionEn;
-            const features = currentLanguage === 'tr' ? project.features : project.featuresEn;
-            
-            document.getElementById('modalTitle').textContent = projectName;
-            
-            const modalImageContainer = document.getElementById('modalImage');
-            if (project.image) {
-                modalImageContainer.innerHTML = `<img src="${project.image}" alt="${projectName}" class="modal-img-inner">`;
-            } else {
-                modalImageContainer.innerHTML = project.icon || '🚀';
-            }
-
-            document.getElementById('modalDescription').textContent = description;
-            document.getElementById('modalFeatures').textContent = features;
-            
-            const techStack = document.getElementById('modalTech');
-            techStack.innerHTML = project.technologies
-                .map(tech => `<span>${tech}</span>`)
-                .join('');
-            
-            document.getElementById('githubLink').href = project.github;
-            
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
+      },
+      {
+        id: 2,
+        image: '/scentmatch.jpg',
+        technologies: ['Flutter'],
+        github: 'https://github.com/mertdemirci04/ScentMatch-App',
+        tr: {
+          name: 'ScentMatch AI',
+          description: 'Güçlü parfüm veritabanıyla en doğru parfümünüzü bulmanızı sağlar. Ayrıca dilediğiniz parfümü karşılaştırıp size özel parfüm profilini oluşturur.',
+          features: 'Güçlü veri tabanı, Yapay zeka destekli öneri, Parfüm karşılaştırma, Kişiye özel profil'
+        },
+        en: {
+          name: 'ScentMatch AI',
+          description: 'With its powerful perfume database, it helps you find the perfect fragrance for you. It also compares everyday perfumes and creates a personalized perfume profile for you.',
+          features: 'Powerful database, AI-powered recommendations, Perfume comparison, Personalized profile.'
         }
-
-        function closeModal() {
-            document.getElementById('projectModal').classList.remove('active');
-            document.body.style.overflow = 'auto';
+      },
+      {
+        id: 3,
+        image: '/bot.jpg',
+        technologies: ['Coolify', 'API', 'N8N'],
+        github: 'https://github.com/mertdemirci04',
+        tr: {
+          name: 'Whatsapp AI Sohbet Botu',
+          description: 'Yapay zeka teknolojisini kullanan ve doğal dil işleme ile etkileşim kurabilen sohbet botu.',
+          features: 'Doğal dil anlama, Öğrenme algoritması, Çok dilli destek, API entegrasyonu'
+        },
+        en: {
+          name: 'Whatsapp AI Chat Bot',
+          description: 'Chatbot using artificial intelligence and natural language processing for interaction.',
+          features: 'Natural language understanding, Learning algorithm, Multi-language support, API integration'
         }
-
-        function changeLanguage(lang) {
-            currentLanguage = lang;
-            
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
-            
-            const t = translations[lang];
-            document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
-            document.getElementById('cvBtnText').textContent = t.cvBtnText;
-            document.getElementById('projectsTitle').textContent = t.projectsTitle;
-            document.getElementById('footerText').textContent = t.footerText;
-            document.getElementById('descLabel').textContent = t.descLabel;
-            document.getElementById('techLabel').textContent = t.techLabel;
-            document.getElementById('featuresLabel').textContent = t.featuresLabel;
-            document.getElementById('linksLabel').textContent = t.linksLabel;
-            document.getElementById('githubText').textContent = t.githubText;
-            document.getElementById('moreGithubText').textContent = t.moreGithubText;
-            
-            initProjects();
+      },
+      {
+        id: 4,
+        image: '/candletimer.jpg',
+        technologies: ['Kotlin', 'Jetpack Compose', 'Room'],
+        github: 'https://github.com/mertdemirci04/CandleTimer',
+        tr: {
+          name: 'Candle Timer',
+          description: 'Gerçekçi mum görseli ile odaklanmayı arttır. Mum sönene kadar odaklanmaya devam edin!',
+          features: 'Gerçekçi kodlanmış mum görseli, Mum yakma süreleri'
+        },
+        en: {
+          name: 'Candle Timer',
+          description: 'Enhance focus with the realistic candle visual. Keep focusing until the candle goes out!',
+          features: 'Realistic coded candle image, candle burning times.'
         }
+      },
+      {
+        id: 5,
+        image: '/fliptofocus.jpg',
+        technologies: ['Kotlin', 'Jetpack Compose', 'Room'],
+        github: 'https://github.com/mertdemirci04/FlipToFocus',
+        tr: {
+          name: 'FlipToFocus',
+          description: 'Gelen bildirim ile odağın bozulmasına son! Sayaç başlaması için telefonu ters çevir!',
+          features: 'Telefon Z eksen algılama, Odaklanma süreleri, Odaklanma arttıcı sesler'
+        },
+        en: {
+          name: 'FlipToFocus',
+          description: 'No more being distracted by incoming notifications! Turn your phone upside down to start the timer!',
+          features: 'Phone Z-axis detection, Focusing times, Focus-enhancing sounds.'
+        }
+      },
+      {
+        id: 6,
+        image: '/mdparfum.png',
+        technologies: ['React', 'Spring Boot', 'MySQL'],
+        github: 'https://github.com/mertdemirci04/mdparfums',
+        tr: {
+          name: 'MD Parfüm',
+          description: 'Full Stack geliştirilen bir parfüm e-ticaret sitesi',
+          features: 'Kullanıcı dostu tasarım'
+        },
+        en: {
+          name: 'MD Fragrances',
+          description: 'Full Stack is a perfume e-commerce website that has been developed.',
+          features: 'User Friendly Design'
+        }
+      },
+      {
+        id: 7,
+        image: '/register.jpg',
+        technologies: ['N8N', 'Gemini', 'Tailwind CSS'],
+        github: 'https://github.com/mertdemirci04/Customer-Registration-Automations',
+        tr: {
+          name: 'Müşteri Kayıt Otomasyonu',
+          description: 'N8N ile entegre edilmiş yapay zeka destekli müşteri kayıt platformu',
+          features: 'Otomatik Google Sheets kayıt oluşturma, Link üzerinden kitap analizi'
+        },
+        en: {
+          name: 'Customer Registration Automation',
+          description: 'AI-powered customer registration platform integrated with N8N.',
+          features: 'Automatic Google Sheets record creation, book analysis via link.'
+        }
+      },
+      {
+        id: 8,
+        image: '/findsoftjob.jpg',
+        technologies: ['Kotlin', 'N8N', 'Gemini', 'Google SDK'],
+        github: 'https://github.com/mertdemirci04/FindSoftJob',
+        tr: {
+          name: 'FindSoftJob',
+          description: 'N8N ile entegre edilip Kotlin ile oluşturulan yapay zeka ve konum destekli yazılım satış fikri uygulaması',
+          features: 'Kişiselleştirilebilir konum uzaklık ayarı, birden fazla satış fikri, gelişmiş gemini yapay zeka'
+        },
+        en: {
+          name: 'FindSoftJob',
+          description: 'N8N integrated solutions: Implementing the idea of selling AI and spatially-aided software with Kotlin.',
+          features: 'Customizable location distance setting, multiple sales ideas, advanced Gemini AI.'
+        }
+      }
+    ];
 
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                changeLanguage(e.target.dataset.lang);
-            });
+    /* =========================================
+       2. DURUM VE DOM REFERANSLARI
+       ========================================= */
+    let currentLanguage = 'tr';
+
+    const DOM = {
+      heroName: document.getElementById('heroName'),
+      projectsGrid: document.getElementById('projectsGrid'),
+      modal: document.getElementById('projectModal'),
+      closeModalBtn: document.getElementById('closeModalBtn'),
+      modalTitle: document.getElementById('modalTitle'),
+      modalImage: document.getElementById('modalImage'),
+      modalDescription: document.getElementById('modalDescription'),
+      modalFeatures: document.getElementById('modalFeatures'),
+      modalTech: document.getElementById('modalTech'),
+      githubLink: document.getElementById('githubLink'),
+      langButtons: document.querySelectorAll('.lang-btn')
+    };
+
+    /* =========================================
+       3. ARAYÜZ OLUŞTURMA FONKSİYONLARI
+       ========================================= */
+    function animateHeroName(name) {
+      DOM.heroName.setAttribute('aria-label', name);
+      DOM.heroName.innerHTML = '';
+      let charIndex = 0;
+
+      name.split(' ').forEach((word, wordIdx, words) => {
+        const wordSpan = document.createElement('span');
+        wordSpan.className = 'word';
+        wordSpan.setAttribute('aria-hidden', 'true');
+
+        [...word].forEach(char => {
+          const charSpan = document.createElement('span');
+          charSpan.className = 'char';
+          charSpan.textContent = char;
+          charSpan.style.animationDelay = `${0.15 + charIndex++ * 0.05}s`;
+          wordSpan.appendChild(charSpan);
         });
 
-        document.getElementById('projectModal').addEventListener('click', (e) => {
-            if (e.target.id === 'projectModal') {
-                closeModal();
-            }
+        DOM.heroName.appendChild(wordSpan);
+        if (wordIdx < words.length - 1) {
+          DOM.heroName.appendChild(document.createTextNode(' '));
+        }
+      });
+    }
+
+    function renderProjects() {
+      DOM.projectsGrid.innerHTML = '';
+
+      PROJECTS_DATA.forEach(project => {
+        const content = project[currentLanguage];
+        const card = document.createElement('div');
+        card.className = 'project-row';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+
+        const imageHTML = project.image
+          ? `<img src="${project.image}" alt="${content.name}" class="project-image">`
+          : `<div class="project-image emoji">${project.icon || '🚀'}</div>`;
+
+        const tagsHTML = project.technologies
+          .slice(0, 3)
+          .map(tech => `<span class="tech-tag">${tech}</span>`)
+          .join('');
+
+        card.innerHTML = `
+          ${imageHTML}
+          <div class="project-info">
+            <h3>${content.name}</h3>
+            <p>${content.description.substring(0, 80)}...</p>
+            <div class="tech-tags">${tagsHTML}</div>
+          </div>
+          <div class="arrow-badge"><i class="fas fa-arrow-right"></i></div>
+        `;
+
+        card.addEventListener('click', () => openModal(project));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(project);
+          }
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                closeModal();
-            }
-        });
+        DOM.projectsGrid.appendChild(card);
+      });
+    }
 
-        window.addEventListener('load', () => {
-            initProjects();
-            
-            const userName = 'Mert Demirci'; 
-            document.getElementById('heroName').textContent = userName;
-        });
-    </script>
+    function openModal(project) {
+      const content = project[currentLanguage];
+
+      DOM.modalTitle.textContent = content.name;
+      DOM.modalDescription.textContent = content.description;
+      DOM.modalFeatures.textContent = content.features;
+      DOM.githubLink.href = project.github;
+
+      DOM.modalImage.innerHTML = project.image
+        ? `<img src="${project.image}" alt="${content.name}" class="modal-img-inner">`
+        : (project.icon || '🚀');
+
+      DOM.modalTech.innerHTML = project.technologies
+        .map(tech => `<span>${tech}</span>`)
+        .join('');
+
+      DOM.modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      DOM.modal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    }
+
+    function changeLanguage(lang) {
+      currentLanguage = lang;
+
+      DOM.langButtons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      const texts = TRANSLATIONS[lang];
+      Object.entries(texts).forEach(([elementId, text]) => {
+        const el = document.getElementById(elementId);
+        if (el) el.textContent = text;
+      });
+
+      renderProjects();
+    }
+
+    /* =========================================
+       4. OLAY DİNLEYİCİLERİ VE BAŞLATMA
+       ========================================= */
+    function initEventListeners() {
+      DOM.langButtons.forEach(btn => {
+        btn.addEventListener('click', () => changeLanguage(btn.dataset.lang));
+      });
+
+      DOM.closeModalBtn.addEventListener('click', closeModal);
+
+      DOM.modal.addEventListener('click', (e) => {
+        if (e.target === DOM.modal) closeModal();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && DOM.modal.classList.contains('active')) {
+          closeModal();
+        }
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      animateHeroName('Mert Demirci');
+      renderProjects();
+      initEventListeners();
+    });
+  </script>
 </body>
 </html>
